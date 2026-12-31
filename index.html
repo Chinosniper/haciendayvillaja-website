@@ -68,6 +68,10 @@ nav a:hover{color:var(--sea);border-color:var(--sea)}
 .hero p{font-size:18px;max-width:31em;margin-top:18px}
 .book .wrap>div .price{position:relative;z-index:0;display:grid;align-content:center;justify-items:center;width:148px;height:148px;margin:34px 0 34px 14px;border-radius:50%;background:var(--gold);font-weight:600;line-height:1.15}
 .price:before{content:'';position:absolute;inset:-17px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(var(--gold) 0 8deg,#0000 8deg 22.500deg);-webkit-mask:radial-gradient(closest-side,#0000 87%,#000 88%);mask:radial-gradient(closest-side,#0000 87%,#000 88%)}
+.price:before{animation:spin 36s linear infinite,rays 4s ease-in-out infinite}
+.price:after{content:'';position:absolute;inset:-50px;z-index:-2;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,#fff0 59%,#fff6c4cc 60%,#fff6c400);animation:glow 4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes rays{50%{scale:1.08}}@keyframes glow{0%,100%{opacity:.25}50%{opacity:1}}
 .price b{font:700 42px/1 'Playfair Display',Georgia,serif;font-variant-numeric:lining-nums}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 
@@ -105,12 +109,17 @@ dialog .btn{min-width:52px}
 .waves svg{position:absolute;inset:0 auto 0 0;width:200%;height:100%;animation:drift 26s linear infinite}
 .waves svg:nth-child(2){animation-duration:19s;animation-direction:reverse}.waves svg:nth-child(3){animation-duration:34s}
 @keyframes drift{to{transform:translateX(-50%)}}
-.book{position:relative;overflow:hidden;padding-block:clamp(120px,15vw,200px);color:var(--night);background:#40dcd3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='150' fill='none' stroke='%23fff' stroke-opacity='.3' stroke-width='3.500' stroke-linecap='round'%3E%3Cpath d='M18 34q14-13 28 0t28 0 28 0M150 72q12-11 24 0t24 0 24 0M46 118q12-11 24 0t24 0M176 134q10-9 20 0t20 0'/%3E%3C/svg%3E")}
+.book{position:relative;overflow:hidden;padding-block:clamp(120px,15vw,200px);color:var(--night);background:#40dcd3;isolation:isolate}
+.book:before{content:'';position:absolute;inset:-20px 0 -20px -260px;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='150' fill='none' stroke='%23fff' stroke-opacity='.3' stroke-width='3.500' stroke-linecap='round'%3E%3Cpath d='M18 34q14-13 28 0t28 0 28 0M150 72q12-11 24 0t24 0 24 0M46 118q12-11 24 0t24 0M176 134q10-9 20 0t20 0'/%3E%3C/svg%3E");animation:sea 14s linear infinite,swell 5s ease-in-out infinite}
+@keyframes sea{to{transform:translateX(260px)}}
+@keyframes swell{50%{translate:0 12px}}
 .edge{position:absolute;left:0;width:200%;height:clamp(50px,7vw,96px)}
 .edge.up{top:-1px;transform:scaleY(-1)}.edge.down{bottom:-1px}
+.edge path{animation:tide 24s linear infinite}.edge path:nth-child(2){animation-duration:32s;animation-direction:reverse}
+@keyframes tide{to{transform:translateX(-1440px)}}
 .book form{position:relative;border-radius:40px 16px 40px 16px;box-shadow:0 18px 40px #053a3f24}
-.ring{position:absolute;top:-46px;right:-26px;width:104px;height:104px;animation:bob 5s ease-in-out infinite;pointer-events:none}
-@keyframes bob{50%{transform:translateY(9px) rotate(14deg)}}
+.ring{position:absolute;top:-46px;right:-26px;width:104px;height:104px;animation:bob 6s ease-in-out infinite;pointer-events:none}
+@keyframes bob{0%,100%{transform:translate(0,6px) rotate(-16deg)}25%{transform:translate(-5px,-9px) rotate(4deg)}50%{transform:translate(-9px,6px) rotate(24deg)}75%{transform:translate(-4px,-9px) rotate(6deg)}}
 .book .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,6vw,84px);align-items:center}
 .book h2{color:var(--night)}
 .book p{margin-top:16px;max-width:32em}
@@ -184,7 +193,7 @@ body{padding-bottom:70px}
 .dock .btn:first-child{background:var(--soft);color:var(--forest)}
 }
 @media(max-width:359px){.brand img{display:none}form{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://haciendayvillaja.online/#sitio","url":"https://haciendayvillaja.online/","name":"Hacienda y Villa J.A","inLanguage":["es","en"],"publisher":{"@id":"https://haciendayvillaja.online/#villa"}},{"@type":"LodgingBusiness","@id":"https://haciendayvillaja.online/#villa","name":"Hacienda y Villa J.A","description":"Villa en alquiler en Canca la Reina, Moca, cerca de Santiago. Piscina, jacuzzi, discoteca y 5 suites. $300 por noche. Cumpleaños y eventos de hasta 50.","url":"https://haciendayvillaja.online/","logo":"https://haciendayvillaja.online/images/icono-180.png","image":["https://haciendayvillaja.online/images/piscina-1740.webp","https://haciendayvillaja.online/images/suite-1100.webp","https://haciendayvillaja.online/images/jacuzzi-1100.webp","https://haciendayvillaja.online/images/terraza-1600.webp","https://haciendayvillaja.online/images/bano-1200.webp"],"telephone":"+1-809-757-7800","priceRange":"$300 por noche","numberOfRooms":5,"address":{"@type":"PostalAddress","addressLocality":"Canca la Reina, Moca","addressRegion":"Espaillat","postalCode":"56000","addressCountry":"DO"},"geo":{"@type":"GeoCoordinates","latitude":19.4250625,"longitude":-70.5780625},"hasMap":"https://www.google.com/maps/dir/?api=1&destination=Hacienda+Y+Villa+J.A+Moca&destination_place_id=ChIJV_ChiPrRsY4Rc6ONX9jX0AY","amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscina exterior con cascada","value":true},{"@type":"LocationFeatureSpecification","name":"Jacuzzi interior","value":true},{"@type":"LocationFeatureSpecification","name":"Discoteca","value":true},{"@type":"LocationFeatureSpecification","name":"Terrazas","value":2},{"@type":"LocationFeatureSpecification","name":"Estacionamiento para 20 vehículos","value":true},{"@type":"LocationFeatureSpecification","name":"Baño privado en cada suite","value":true}],"sameAs":["https://www.instagram.com/hacienda_y_villa_ja/"]},{"@type":"FAQPage","@id":"https://haciendayvillaja.online/#preguntas","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Dónde está Hacienda y Villa J.A?","acceptedAnswer":{"@type":"Answer","text":"Está en Canca la Reina, un distrito municipal de Moca, provincia Espaillat, República Dominicana. Queda a unos 20 minutos del Aeropuerto Internacional del Cibao (STI)."}},{"@type":"Question","name":"¿Queda cerca de Santiago y del aeropuerto?","acceptedAnswer":{"@type":"Answer","text":"Sí. Es una villa cerca de Santiago de los Caballeros, a unos 20 minutos del Aeropuerto Internacional del Cibao (STI)."}},{"@type":"Question","name":"¿Cuánto cuesta alquilar la villa?","acceptedAnswer":{"@type":"Answer","text":"Cuesta $300 por noche. El precio es por la villa completa, solo para tu grupo."}},{"@type":"Question","name":"¿Cuántas personas caben?","acceptedAnswer":{"@type":"Answer","text":"Duermen cómodamente de 12 a 15 personas en 5 suites, cada una con baño privado. Para eventos se reciben hasta 50 invitados."}},{"@type":"Question","name":"¿Se alquila la villa para cumpleaños y eventos?","acceptedAnswer":{"@type":"Answer","text":"Sí. Puedes celebrar cumpleaños, fiestas, reuniones y otros eventos de hasta 50 personas. Hay piscina, discoteca y dos terrazas."}},{"@type":"Question","name":"¿Qué incluye la villa?","acceptedAnswer":{"@type":"Answer","text":"Incluye 5 suites con baño privado, piscina exterior con cascada, jacuzzi interior, discoteca, dos terrazas y estacionamiento seguro para 20 vehículos."}},{"@type":"Question","name":"¿Cómo reservo?","acceptedAnswer":{"@type":"Answer","text":"Ingresa tus fechas en el formulario de esta página y envía el mensaje por WhatsApp, o llama al 809-757-7800. Por ahí te confirmamos la disponibilidad."}}]}]}
