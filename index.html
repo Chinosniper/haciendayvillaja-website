@@ -59,19 +59,13 @@ nav a:hover{color:var(--sea);border-color:var(--sea)}
 .menu{display:none;width:44px;height:44px;border:0;background:none;color:var(--forest);cursor:pointer}
 .menu svg{width:28px;height:28px;display:block;margin:auto}
 
-.film{position:relative;background:var(--night);overflow:hidden;height:min(56.25vw,100svh - 76px)}
-.film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.film video{opacity:0;cursor:pointer}.film video.ok{opacity:1}
-.film .waves{height:36px}
-.ctl{position:absolute;z-index:3;right:max(20px,(100% - 1200px)/2);bottom:54px;display:flex;gap:10px}
-.ctl button{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border:0;border-radius:8px;background:#fff;color:var(--forest);font:600 16px/1 Montserrat,Arial,sans-serif;cursor:pointer;box-shadow:0 2px 14px #053a3f4d}
-.ctl button:hover{background:var(--turq)}.ctl svg{width:20px;height:20px;flex:none}
-.ctl .b,.ctl .held .a{display:none}.ctl .held .b{display:block}
-.ctl .off,.ctl .snd .on{display:none}.ctl .snd .off{display:inline-flex;align-items:center;gap:9px}.ctl .on{display:inline-flex;align-items:center;gap:9px}
-.hero{padding:0;background:var(--turq);color:var(--night)}
-.hero .wrap{padding-block:clamp(32px,4vw,56px) 0}
-.hero h1{font-size:clamp(34px,4.4vw,56px);max-width:none}
-.hero p{font-size:18px;max-width:44em;margin-top:14px}
+.hero{position:relative;padding:0;background:var(--turq);color:var(--night);display:grid}
+.hero>*{grid-area:1/1}
+.hero>img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:60% 60%;position:absolute;inset:0}
+.hero:after{content:'';grid-area:1/1;position:relative;background:linear-gradient(90deg,#e2f7f6 0%,#e2f7f6f2 36%,#e2f7f6b8 50%,#e2f7f600 72%)}
+.hero .wrap{position:relative;z-index:1;align-self:center;padding-block:72px;min-height:min(680px,calc(100vh - 76px));display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(38px,5.200vw,64px);max-width:11em}
+.hero p{font-size:18px;max-width:31em;margin-top:18px}
 .book .wrap>div .price{position:relative;z-index:0;display:grid;align-content:center;justify-items:center;width:148px;height:148px;margin:34px 0 34px 14px;border-radius:50%;background:var(--gold);font-weight:600;line-height:1.15}
 .price:before{content:'';position:absolute;inset:-17px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(var(--gold) 0 8deg,#0000 8deg 22.500deg);-webkit-mask:radial-gradient(closest-side,#0000 87%,#000 88%);mask:radial-gradient(closest-side,#0000 87%,#000 88%)}
 .price:before{animation:spin 36s linear infinite,rays 4s ease-in-out infinite}
@@ -103,10 +97,12 @@ nav a:hover{color:var(--sea);border-color:var(--sea)}
 .shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .shot:hover img{transform:scale(1.04)}
 .shot span{position:absolute;inset:auto 0 0;padding:44px 18px 14px;font-weight:600;background:linear-gradient(#0a798000,#0a7980e0)}
-.shot{border-radius:56px 14px 56px 14px}.big{grid-column:span 2}.wide{grid-column:span 3}
+.shot{border-radius:56px 14px 56px 14px}.big{grid-column:span 2}.wide{grid-column:span 3}.film{grid-column:1/-1;grid-row:span 2;cursor:pointer}
+.film i{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 4px 24px #053a3f66;transition:transform .3s}.film:hover i{transform:scale(1.08)}.film svg{width:38px;height:38px;margin-left:5px;color:var(--night)}
 dialog{margin:auto;padding:0;border:0;background:none;max-width:94vw;color:#fff;text-align:center}
 dialog::backdrop{background:#053b3ff2}
 dialog img{max-width:94vw;max-height:78vh;border-radius:10px;margin:auto}
+dialog video{display:block;width:auto;height:auto;max-width:94vw;max-height:78vh;border-radius:10px;margin:auto;background:#053b3f}dialog [hidden]{display:none}
 dialog p{padding:12px 0;font-weight:600}
 dialog .acts{justify-content:center;margin:0}
 dialog .btn{min-width:52px}
@@ -169,6 +165,7 @@ nav{position:absolute;top:100%;left:0;right:0;margin:0;background:#fff;box-shado
 nav.open{display:block}
 nav ul{flex-direction:column;gap:0;padding:8px 20px 16px}
 nav a{padding:14px 4px;font-size:18px;border-bottom:1px solid var(--line)}
+.hero:after{background:linear-gradient(90deg,#e2f7f6 0%,#e2f7f6eb 62%,#e2f7f640 100%)}
 .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 .book .wrap{grid-template-columns:1fr}
 .foot{grid-template-columns:1fr 1fr}
@@ -178,10 +175,11 @@ html{scroll-padding-top:72px}
 body{padding-bottom:70px}
 .long{display:none}.short{display:inline}.lang{padding:0;width:44px;flex:none}.bar{gap:6px}form label:nth-child(-n+2){grid-column:1/-1}
 .brand{font-size:19px;gap:8px}.brand img{width:50px}
-.film{height:min(177.78vw,100svh - 138px)}.film img,.film video{object-position:50% 70%}
-.film .waves{position:absolute;inset:auto 0 -1px;height:34px;margin:0}
-.ctl{left:16px;right:16px;bottom:44px;justify-content:space-between}
-.hero .wrap{padding-block:22px 0}
+.hero{display:block}
+.hero>img{position:static;height:auto;aspect-ratio:5/4;object-position:68% 60%}
+.hero:after{display:none}
+.waves{position:relative;inset:auto;height:54px;margin-top:-53px}
+.hero .wrap{min-height:0;padding-block:18px 20px}
 .hero p{font-size:17px;margin-top:14px}
 .hero .acts .btn{flex:1 1 100%}
 .about,.faq{grid-template-columns:1fr}
@@ -196,7 +194,6 @@ body{padding-bottom:70px}
 .dock .btn{padding-inline:10px}
 .dock .btn:first-child{background:var(--soft);color:var(--forest)}
 }
-@media(orientation:landscape) and (max-height:500px){header{position:relative}.film{height:min(56.25vw,100svh)}.film .waves{height:22px}.ctl{inset:14px auto auto 20px}}
 @media(max-width:359px){.brand img{display:none}form{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
@@ -216,12 +213,8 @@ body{padding-bottom:70px}
 
 <main>
 <section class="hero" id="inicio">
-<div class="film" id="film">
-<picture><source media="(max-width:700px) and (orientation:portrait)" srcset="/video/villa-alto.jpg"><img src="/video/villa-ancho.jpg" width="1600" height="900" fetchpriority="high" alt="Hacienda y Villa J.A vista desde el aire, Canca la Reina, Moca"></picture>
-<video id="ad" muted playsinline preload="none" aria-label="Anuncio de Hacienda y Villa J.A"></video>
-<div class="ctl"><button id="hold" type="button" aria-label="Pausar video"><svg class="a" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="b" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.500v17l14-8.500z"/></svg></button><button id="sound" type="button"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9zM18 9a4 4 0 0 1 0 6"/></svg>Ver con sonido</span><span class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9zM18 10l4 4M22 10l-4 4"/></svg>Quitar sonido</span></button></div>
+<img src="/images/piscina-1740.webp" srcset="/images/piscina-800.webp 800w, /images/piscina-1740.webp 1740w" sizes="100vw" width="1742" height="910" fetchpriority="high" alt="Piscina con cascada de piedra en Hacienda y Villa J.A, Canca la Reina, Moca">
 <div class="waves" aria-hidden="true"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path fill="#40dcd3" d="M0 46C180 8 180 8 360 46S540 84 720 46C900 8 900 8 1080 46S1260 84 1440 46C1620 8 1620 8 1800 46S1980 84 2160 46C2340 8 2340 8 2520 46S2700 84 2880 46V120H0Z"/></svg><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path fill="#9beee8" d="M0 66C180 100 180 100 360 66S540 32 720 66C900 100 900 100 1080 66S1260 32 1440 66C1620 100 1620 100 1800 66S1980 32 2160 66C2340 100 2340 100 2520 66S2700 32 2880 66V120H0Z"/></svg><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path fill="#e2f7f6" d="M0 86C180 56 180 56 360 86S540 116 720 86C900 56 900 56 1080 86S1260 116 1440 86C1620 56 1620 56 1800 86S1980 116 2160 86C2340 56 2340 56 2520 86S2700 116 2880 86V120H0Z"/></svg></div>
-</div>
 <div class="wrap">
 <h1>Una villa completa, solo para tu gente</h1>
 <p>Piscina, discoteca y 5 suites en Canca la Reina, Moca. A unos 15 minutos del Aeropuerto Internacional del Cibao (STI).</p>
@@ -258,6 +251,7 @@ body{padding-bottom:70px}
 <div class="wrap">
 <h2>Conoce la villa</h2>
 <div class="grid">
+<button class="shot film" type="button" data-video="/video/villa2-" aria-label="Mira el video de la villa"><img src="/video/villa2-ancho.jpg" width="1600" height="900" loading="lazy" alt="Hacienda y Villa J.A vista desde el aire, Canca la Reina, Moca"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.500v17l14-8.500z"/></svg></i><span aria-hidden="true">Mira el video de la villa</span></button>
 <button class="shot big" type="button" data-full="/images/piscina-1740.webp"><img src="/images/piscina-800.webp" srcset="/images/piscina-800.webp 800w, /images/piscina-1740.webp 1740w" sizes="(max-width:700px) 92vw, 600px" width="1742" height="910" loading="lazy" alt="Piscina con cascada de Hacienda y Villa J.A en Moca"><span aria-hidden="true">Piscina con cascada</span></button>
 <button class="shot " type="button" data-full="/images/suite-1100.webp"><img src="/images/suite-600.webp" srcset="/images/suite-600.webp 600w, /images/suite-1100.webp 1100w" sizes="(max-width:700px) 92vw, 300px" width="1145" height="1141" loading="lazy" alt="Suite con luces de colores de Hacienda y Villa J.A en Moca"><span aria-hidden="true">Suite con luces de colores</span></button>
 <button class="shot " type="button" data-full="/images/jacuzzi-1100.webp"><img src="/images/jacuzzi-600.webp" srcset="/images/jacuzzi-600.webp 600w, /images/jacuzzi-1100.webp 1100w" sizes="(max-width:700px) 92vw, 300px" width="1141" height="1135" loading="lazy" alt="Jacuzzi interior de Hacienda y Villa J.A en Moca"><span aria-hidden="true">Jacuzzi interior</span></button>
@@ -323,7 +317,7 @@ body{padding-bottom:70px}
 
 <div class="dock"><a class="btn" href="tel:+18097577800"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.570a1 1 0 0 1-.25 1.020Z"/></svg><span>Llamar</span></a><a class="btn" href="https://wa.me/18097577800" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.200-1.400A10 10 0 1 0 12 2Zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300v-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1.100 2.700s1.900 2.900 4.500 4c1.700.7 2.300.8 3.200.6.5-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.3-.2-.5-.3Z"/></svg><span>WhatsApp</span></a></div>
 
-<dialog id="box" aria-label="Foto"><img id="boxImg" alt=""><p id="boxText"></p><div class="acts"><button class="btn" id="prev" type="button" aria-label="Anterior">&#8592;</button><button class="btn" id="close" type="button">Cerrar</button><button class="btn" id="next" type="button" aria-label="Siguiente">&#8594;</button></div></dialog>
+<dialog id="box" aria-label="Foto"><img id="boxImg" alt=""><video id="boxVid" controls playsinline preload="none" aria-label="Video de Hacienda y Villa J.A" hidden></video><p id="boxText"></p><div class="acts"><button class="btn" id="prev" type="button" aria-label="Anterior">&#8592;</button><button class="btn" id="close" type="button">Cerrar</button><button class="btn" id="next" type="button" aria-label="Siguiente">&#8594;</button></div></dialog>
 
 <script>
 {
@@ -335,11 +329,17 @@ nav.onclick=e=>{if(e.target.closest('a'))openNav(false)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')openNav(false)});
 
 const shots=[...document.querySelectorAll('.shot')],box=$('box');let at=0;
-const show=i=>{at=(i+shots.length)%shots.length;const t=shots[at].querySelector('span').textContent;$('boxImg').src=shots[at].dataset.full;$('boxImg').alt=t;$('boxText').textContent=t};
+const show=i=>{at=(i+shots.length)%shots.length;const t=shots[at].querySelector('span').textContent;const d=shots[at].dataset,im=$('boxImg'),v=$('boxVid');$('boxText').textContent=t;
+  v.pause();im.hidden=!!d.video;v.hidden=!d.video;
+  if(!d.video){im.src=d.full;im.alt=t;return}
+  const k=matchMedia('(max-width:700px) and (orientation:portrait)').matches?'alto':'ancho';
+  if(v.dataset.k!==k){v.dataset.k=k;v.width=k==='alto'?864:1600;v.height=k==='alto'?1536:900;v.poster=d.video+k+'.jpg';v.src=d.video+k+'.mp4'}
+  v.currentTime=0;v.play().catch(()=>{})};
+box.addEventListener('close',()=>$('boxVid').pause());
 shots.forEach((s,i)=>s.onclick=()=>{show(i);box.showModal()});
 $('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);$('close').onclick=()=>box.close();
 box.onclick=e=>{if(e.target===box)box.close()};
-box.onkeydown=e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)};
+box.onkeydown=e=>{if(e.target===$('boxVid'))return;if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)};
 
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const plus=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return iso(new Date(y,m-1,d+n))};
@@ -361,20 +361,6 @@ $('form').onsubmit=e=>{
   window.open('https://wa.me/18097577800?text='+encodeURIComponent(msg),'_blank','noopener');
 };
 $('year').textContent=new Date().getFullYear();
-
-// top video: plays quietly by itself, starts over with sound on request
-{const v=$('ad'),hold=$('hold'),snd=$('sound'),tall=matchMedia('(max-width:700px) and (orientation:portrait)');
-let held=matchMedia('(prefers-reduced-motion:reduce)').matches||!!(navigator.connection&&navigator.connection.saveData),seen=true,again=0;
-const ui=()=>{hold.classList.toggle('held',held);hold.setAttribute('aria-label',held?'Reproducir video':'Pausar video');snd.classList.toggle('snd',!v.muted)};
-const load=()=>{const s='/video/villa-'+(tall.matches?'alto':'ancho')+'.mp4';if(v.dataset.s!==s){v.dataset.s=s;v.classList.remove('ok');v.src=s}};
-const play=async()=>{ui();if(held||!seen||document.hidden)return;load();try{await v.play()}catch(e){if(e.name==='NotAllowedError'){if(!v.muted){v.muted=true;return play()}held=true}}ui()};
-v.onplaying=()=>v.classList.add('ok');
-v.onended=()=>{v.muted=true;ui();again=setTimeout(()=>{v.currentTime=0;play()},2500)};
-hold.onclick=v.onclick=()=>{held=!held;clearTimeout(again);if(held){v.pause();ui()}else{if(v.ended)v.currentTime=0;play()}};
-snd.onclick=()=>{if(!v.muted){v.muted=true;return ui()}held=false;clearTimeout(again);load();v.muted=false;if(v.readyState)v.currentTime=0;play()};
-new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen){if(!v.ended)play()}else{v.muted=true;v.pause();ui()}},{threshold:.15}).observe($('film'));
-document.addEventListener('visibilitychange',()=>document.hidden?v.pause():v.ended||play());
-tall.addEventListener('change',()=>{if(v.dataset.s)play()});}
 }
 </script>
 </body>
